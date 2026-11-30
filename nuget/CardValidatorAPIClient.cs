@@ -67,7 +67,7 @@ namespace APIVerve.API.CardValidator
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "number", new ValidationRule { Type = "string", Required = true, MinLength = 13, MaxLength = 19 } }
+            { "number", new ValidationRule { Type = "string", Required = true, MinLength = 13, MaxLength = 23 } }
         };
 
         /// <summary>Format validation patterns</summary>

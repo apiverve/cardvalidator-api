@@ -11,7 +11,7 @@ namespace APIVerve.API.CardValidator
     public class CardValidatorQueryOptions
     {
         /// <summary>
-        /// The card number to validate
+        /// The card number to validate, up to 19 digits; spaces or dashes between digit groups are accepted
         /// </summary>
         [JsonProperty("number")]
         public string Number { get; set; }

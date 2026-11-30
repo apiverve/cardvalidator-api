@@ -30,7 +30,9 @@ paths:
           schema:
             type: string
           required: true
-          description: The card number to validate
+          description: >-
+            The card number to validate, up to 19 digits; spaces or dashes
+            between digit groups are accepted
           example: '4900264223817524'
       responses:
         '200':

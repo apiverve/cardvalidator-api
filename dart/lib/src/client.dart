@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/cardvalidator?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [number] (required) - The card number to validate [minLength: 13, maxLength: 19]
+/// * [number] (required) - The card number to validate, up to 19 digits; spaces or dashes between digit groups are accepted [minLength: 13, maxLength: 23]
 class CardvalidatorClient {
   final String apiKey;
   final String baseUrl;
@@ -57,7 +57,7 @@ class CardvalidatorClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'number': ValidationRule(type: 'string', required: true, minLength: 13, maxLength: 19),
+    'number': ValidationRule(type: 'string', required: true, minLength: 13, maxLength: 23),
   };
 
   CardvalidatorClient(this.apiKey, {

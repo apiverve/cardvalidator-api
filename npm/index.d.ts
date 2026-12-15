@@ -35,6 +35,15 @@ declare module '@apiverve/cardvalidator' {
       isTestCard:         boolean | null;
       riskScore:          number | null;
       riskLevel:          null | string;
+      issuerName:         null | string;
+      issuerCountry:      null | string;
+      issuerCountryCode:  null | string;
+      cardType:           null | string;
+      isPrepaid:          boolean | null;
+      isCommercial:       boolean | null;
+      level:              null | string;
+      expiryValid:        null;
+      expired:            null;
   }
   
   interface Card {

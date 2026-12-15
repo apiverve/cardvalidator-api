@@ -15,7 +15,8 @@ const api = new cardvalidatorAPI({
 
 // Example query
 var query = {
-  number: "4900264223817524"
+  number: "4900264223817524",
+  expiry: "12/2030"
 };
 
 // Make the API request using callback

@@ -1,6 +1,6 @@
 # Card Validator API
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/cardvalidator.svg)](https://www.npmjs.com/package/@apiverve/cardvalidator)
 
@@ -57,7 +57,8 @@ Using the API is simple. All you have to do is make a request. The API will retu
 
 ```javascript
 var query = {
-  number: "4900264223817524"
+  number: "4900264223817524",
+  expiry: "12/2030"
 };
 
 api.execute(query, function (error, data) {
@@ -77,7 +78,8 @@ You can also use promises to make requests. The API returns a promise that you c
 
 ```javascript
 var query = {
-  number: "4900264223817524"
+  number: "4900264223817524",
+  expiry: "12/2030"
 };
 
 api.execute(query)
@@ -98,7 +100,8 @@ You can also use async/await to make requests. The API returns a promise that yo
 ```javascript
 async function makeRequest() {
     var query = {
-  number: "4900264223817524"
+  number: "4900264223817524",
+  expiry: "12/2030"
 };
 
     try {
@@ -149,7 +152,16 @@ async function makeRequest() {
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```

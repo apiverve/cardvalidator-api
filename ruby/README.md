@@ -1,6 +1,6 @@
 # Card Validator API - Ruby Gem
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 ## Installation
 
@@ -35,7 +35,10 @@ require 'apiverve_cardvalidator'
 client = APIVerve::Cardvalidator::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute({ number: "4900264223817524" })
+response = client.execute({
+  number: "4900264223817524",
+  expiry: "12/2030"
+})
 
 # Print the response
 puts response
@@ -46,7 +49,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({ number: "4900264223817524" })
+  response = client.execute({ number: "4900264223817524", expiry: "12/2030" })
   puts response["data"]
 rescue APIVerve::Cardvalidator::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"
@@ -103,7 +106,16 @@ client = APIVerve::Cardvalidator::Client.new(
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```

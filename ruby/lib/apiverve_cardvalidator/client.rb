@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Cardvalidator::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ number: "4900264223817524" })
+    #   response = client.execute({ number: "4900264223817524", expiry: "12/2030" })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/cardvalidator?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'number' => { type: 'string', required: true, min_length: 13, max_length: 23 } }
+      VALIDATION_RULES = { 'number' => { type: 'string', required: true, min_length: 13, max_length: 23 }, 'expiry' => { type: 'string', required: false, max_length: 10 } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {

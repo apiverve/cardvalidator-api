@@ -24,7 +24,8 @@ class ValidationError(CardvalidatorAPIClientError):
 class CardvalidatorAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "number": {"type": "string", "required": True, "minLength": 13, "maxLength": 23}
+        "number": {"type": "string", "required": True, "minLength": 13, "maxLength": 23},
+        "expiry": {"type": "string", "required": False, "maxLength": 10}
     }
 
     # Format validation patterns

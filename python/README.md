@@ -1,7 +1,7 @@
 Card Validator API
 ============
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 
 [![PyPI version](https://img.shields.io/pypi/v/apiverve-cardvalidator.svg)](https://pypi.org/project/apiverve-cardvalidator/)
@@ -43,7 +43,10 @@ from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient
 # Initialize the client with your APIVerve API key
 api = CardvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 try:
     # Make the API call
@@ -81,7 +84,10 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 ```
 
 ###### Simple Request
@@ -131,7 +137,16 @@ print(result)
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```
@@ -149,7 +164,10 @@ from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient, Cardvalidat
 
 api = CardvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 try:
     result = api.execute(query)
@@ -170,7 +188,10 @@ from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient, Cardvalidat
 
 api = CardvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 try:
     result = api.execute(query)
@@ -204,7 +225,10 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient, CardvalidatorAPIClientError
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 # Using context manager ensures proper cleanup
 with CardvalidatorAPIClient("[YOUR_API_KEY]") as api:
@@ -230,7 +254,10 @@ from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient
 # Enable debug mode
 api = CardvalidatorAPIClient("[YOUR_API_KEY]", debug=True)
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 # Debug information will be printed to console
 result = api.execute(query)
@@ -245,7 +272,10 @@ from apiverve_cardvalidator.apiClient import CardvalidatorAPIClient
 
 api = CardvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "number": "4900264223817524" }
+query = {
+    "number": "4900264223817524",
+    "expiry": "12/2030"
+}
 
 try:
     result = api.execute(query)

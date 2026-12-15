@@ -61,6 +61,33 @@ namespace APIVerve.API.CardValidator
 
         [JsonProperty("riskLevel")]
         public string RiskLevel { get; set; }
+
+        [JsonProperty("issuerName")]
+        public string IssuerName { get; set; }
+
+        [JsonProperty("issuerCountry")]
+        public string IssuerCountry { get; set; }
+
+        [JsonProperty("issuerCountryCode")]
+        public string IssuerCountryCode { get; set; }
+
+        [JsonProperty("cardType")]
+        public string CardType { get; set; }
+
+        [JsonProperty("isPrepaid")]
+        public bool? IsPrepaid { get; set; }
+
+        [JsonProperty("isCommercial")]
+        public bool? IsCommercial { get; set; }
+
+        [JsonProperty("level")]
+        public string Level { get; set; }
+
+        [JsonProperty("expiryValid")]
+        public object ExpiryValid { get; set; }
+
+        [JsonProperty("expired")]
+        public object Expired { get; set; }
     }
 
     public partial class Card

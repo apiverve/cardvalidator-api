@@ -15,5 +15,11 @@ namespace APIVerve.API.CardValidator
         /// </summary>
         [JsonProperty("number")]
         public string Number { get; set; }
+
+        /// <summary>
+        /// Optional card expiry date as MM/YY or MM/YYYY (e.g. 12/2030). When given, expiryValid and expired report on it. Never send the CVV
+        /// </summary>
+        [JsonProperty("expiry")]
+        public string Expiry { get; set; }
     }
 }

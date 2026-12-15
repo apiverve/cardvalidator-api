@@ -1,7 +1,7 @@
 Card Validator API
 ============
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.CardValidator.svg)](https://www.nuget.org/packages/APIVerve.API.CardValidator)
@@ -60,7 +60,8 @@ class Program
         var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CardValidatorQueryOptions {
-            Number = "4900264223817524"
+            Number = "4900264223817524",
+            Expiry = "12/2030"
         };
 
         // Make the API call
@@ -124,7 +125,8 @@ public class Example
         var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CardValidatorQueryOptions {
-            Number = "4900264223817524"
+            Number = "4900264223817524",
+            Expiry = "12/2030"
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -156,7 +158,8 @@ public class Example
         var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CardValidatorQueryOptions {
-            Number = "4900264223817524"
+            Number = "4900264223817524",
+            Expiry = "12/2030"
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -193,7 +196,8 @@ public class Example
         var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CardValidatorQueryOptions {
-            Number = "4900264223817524"
+            Number = "4900264223817524",
+            Expiry = "12/2030"
         };
 
         try
@@ -249,7 +253,8 @@ public class Example
         apiClient.SetRetryDelay(2000);     // Wait 2 seconds between retries
 
         var queryOptions = new CardValidatorQueryOptions {
-            Number = "4900264223817524"
+            Number = "4900264223817524",
+            Expiry = "12/2030"
         };
 
         try
@@ -290,7 +295,8 @@ apiClient.AddCustomHeader("X-Custom-Header", "custom-value");
 apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new CardValidatorQueryOptions {
-    Number = "4900264223817524"
+    Number = "4900264223817524",
+    Expiry = "12/2030"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -316,7 +322,8 @@ apiClient.SetLogger(message =>
 });
 
 var queryOptions = new CardValidatorQueryOptions {
-    Number = "4900264223817524"
+    Number = "4900264223817524",
+    Expiry = "12/2030"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -334,7 +341,8 @@ apiClient.SetMaxRetries(3);           // Retry up to 3 times (default: 0, max: 3
 apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (default: 1000ms)
 
 var queryOptions = new CardValidatorQueryOptions {
-    Number = "4900264223817524"
+    Number = "4900264223817524",
+    Expiry = "12/2030"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -346,7 +354,8 @@ The API client implements `IDisposable` for proper resource cleanup:
 
 ```csharp
 var queryOptions = new CardValidatorQueryOptions {
-    Number = "4900264223817524"
+    Number = "4900264223817524",
+    Expiry = "12/2030"
 };
 
 using (var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]"))
@@ -396,7 +405,16 @@ using (var apiClient = new CardValidatorAPIClient("[YOUR_API_KEY]"))
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```

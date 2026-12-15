@@ -15,7 +15,7 @@ use APIVerve\Cardvalidator\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['number' => '4900264223817524']);
+ * $response = $client->execute(['number' => '4900264223817524', 'expiry' => '12/2030']);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,8 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'number' => ['type' => 'string', 'required' => true, 'minLength' => 13, 'maxLength' => 23]
+        'number' => ['type' => 'string', 'required' => true, 'minLength' => 13, 'maxLength' => 23],
+        'expiry' => ['type' => 'string', 'required' => false, 'maxLength' => 10]
     ];
 
     /**

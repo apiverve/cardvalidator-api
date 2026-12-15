@@ -15,7 +15,8 @@ async function callCardValidatorAPI() {
   try {
     // Query parameters
     const params &#x3D; new URLSearchParams({
-            number: &#x27;4900264223817524&#x27;
+            number: &#x27;4900264223817524&#x27;,
+            expiry: &#x27;12/2030&#x27;
         });
 
     const response = await fetch(`${API_URL}?${params}`, {

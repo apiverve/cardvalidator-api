@@ -18,7 +18,7 @@ def call_cardvalidator_api():
     """
     try:
         # Query parameters
-        params &#x3D; {&#x27;number&#x27;: &#x27;4900264223817524&#x27;}
+        params &#x3D; {&#x27;number&#x27;: &#x27;4900264223817524&#x27;, &#x27;expiry&#x27;: &#x27;12/2030&#x27;}
 
         headers = {
             'x-api-key': API_KEY

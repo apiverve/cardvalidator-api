@@ -15,6 +15,7 @@ public class BasicExample {
             // Query parameters
             Map&lt;String, Object&gt; parameters &#x3D; new HashMap&lt;&gt;();
         parameters.put(&quot;number&quot;, &quot;4900264223817524&quot;);
+        parameters.put(&quot;expiry&quot;, &quot;12/2030&quot;);
 
             // Execute the API request
             APIResponse response = client.execute(parameters);

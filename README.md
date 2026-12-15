@@ -1,6 +1,6 @@
 # [Card Validator API](https://apiverve.com/marketplace/cardvalidator?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 The Card Validator API provides a simple, reliable way to integrate card validator functionality into your applications. Built for developers who need production-ready card validator capabilities without the complexity of building from scratch.
 
@@ -31,7 +31,8 @@ The Card Validator API provides a simple, reliable way to integrate card validat
 async function callCardValidatorAPI() {
     try {
         const params = new URLSearchParams({
-            number: '4900264223817524'
+            number: '4900264223817524',
+            expiry: '12/2030'
         });
 
         const response = await fetch(`https://api.apiverve.com/v1/cardvalidator?${params}`, {
@@ -54,7 +55,7 @@ callCardValidatorAPI();
 ### Using cURL
 
 ```bash
-curl -X GET "https://api.apiverve.com/v1/cardvalidator?number=4900264223817524" \
+curl -X GET "https://api.apiverve.com/v1/cardvalidator?number=4900264223817524&expiry=12%2F2030" \
   -H "x-api-key: YOUR_API_KEY_HERE"
 ```
 
@@ -241,7 +242,16 @@ A real response from the Card Validator API:
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```

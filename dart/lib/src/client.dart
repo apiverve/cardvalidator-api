@@ -50,6 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [number] (required) - The card number to validate, up to 19 digits; spaces or dashes between digit groups are accepted [minLength: 13, maxLength: 23]
+/// * [expiry] - Optional card expiry date as MM/YY or MM/YYYY (e.g. 12/2030). When given, expiryValid and expired report on it. Never send the CVV [maxLength: 10]
 class CardvalidatorClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class CardvalidatorClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'number': ValidationRule(type: 'string', required: true, minLength: 13, maxLength: 23),
+    'expiry': ValidationRule(type: 'string', required: false, maxLength: 10),
   };
 
   CardvalidatorClient(this.apiKey, {

@@ -66,6 +66,15 @@ class CardvalidatorData {
   bool? isTestCard;
   num? riskScore;
   String? riskLevel;
+  String? issuerName;
+  String? issuerCountry;
+  String? issuerCountryCode;
+  String? cardType;
+  bool? isPrepaid;
+  bool? isCommercial;
+  String? level;
+  dynamic expiryValid;
+  dynamic expired;
 
   CardvalidatorData({
     this.card,
@@ -78,6 +87,15 @@ class CardvalidatorData {
     this.isTestCard,
     this.riskScore,
     this.riskLevel,
+    this.issuerName,
+    this.issuerCountry,
+    this.issuerCountryCode,
+    this.cardType,
+    this.isPrepaid,
+    this.isCommercial,
+    this.level,
+    this.expiryValid,
+    this.expired,
   });
 
   factory CardvalidatorData.fromJson(Map<String, dynamic> json) => CardvalidatorData(
@@ -91,6 +109,15 @@ class CardvalidatorData {
       isTestCard: json['isTestCard'],
       riskScore: json['riskScore'],
       riskLevel: json['riskLevel'],
+      issuerName: json['issuerName'],
+      issuerCountry: json['issuerCountry'],
+      issuerCountryCode: json['issuerCountryCode'],
+      cardType: json['cardType'],
+      isPrepaid: json['isPrepaid'],
+      isCommercial: json['isCommercial'],
+      level: json['level'],
+      expiryValid: json['expiryValid'],
+      expired: json['expired'],
     );
 }
 
@@ -141,12 +168,15 @@ class CardvalidatorDataCardCode {
 
 class CardvalidatorRequest {
   String number;
+  String? expiry;
 
   CardvalidatorRequest({
     required this.number,
+    this.expiry,
   });
 
   Map<String, dynamic> toJson() => {
       'number': number,
+      if (expiry != null) 'expiry': expiry,
     };
 }

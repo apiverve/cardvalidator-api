@@ -1,6 +1,6 @@
 # Card Validator API - Dart/Flutter Client
 
-Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, flags known processor test cards, and returns a composite risk score.
+Card Validator is a credit card number validator API: it checks whether a card number is valid, identifies the card brand, and flags risk. It runs the Luhn checksum, detects the scheme (Visa, Mastercard, Amex and more), returns the PCI-safe BIN and last 4 digits, checks an optional expiry date, flags known processor test cards, and returns a composite risk score. Paid plans add the issuing bank, issuing country, debit or credit, and prepaid, commercial and card-level flags.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_cardvalidator.svg)](https://pub.dev/packages/apiverve_cardvalidator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_cardvalidator: ^1.2.7
+  apiverve_cardvalidator: ^1.2.8
 ```
 
 Then run:
@@ -34,7 +34,8 @@ void main() async {
 
   try {
     final response = await client.execute({
-      'number': '4900264223817524'
+      'number': '4900264223817524',
+      'expiry': '12/2030'
     });
 
     print('Status: ${response.status}');
@@ -82,7 +83,16 @@ void main() async {
     "isPotentiallyValid": true,
     "isTestCard": false,
     "riskScore": 0,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "issuerName": "BC CARD CO., LTD.",
+    "issuerCountry": "INDIA",
+    "issuerCountryCode": "IN",
+    "cardType": "CREDIT",
+    "isPrepaid": false,
+    "isCommercial": false,
+    "level": "INFINITE",
+    "expiryValid": null,
+    "expired": null
   }
 }
 ```

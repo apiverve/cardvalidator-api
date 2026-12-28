@@ -1,4 +1,4 @@
-## 1.2.8
+## 1.2.9
 
 - Initial release
 - Full API support for Card Validator API
